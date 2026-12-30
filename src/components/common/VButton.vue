@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, toRefs, useTemplateRef } from "vue";
-import { useReducedMotion } from "motion-v";
+import { useReducedMotion } from "@/utils/ui/useReducedMotion.ts";
 
 const element = useTemplateRef<HTMLButtonElement | HTMLLinkElement>("element");
 

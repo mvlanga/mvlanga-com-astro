@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import VButton from "@/components/common/VButton.vue";
-import { useScroll, useMotionValueEvent } from "motion-v";
+import { useScroll } from "@/utils/ui/useScroll.ts";
 import VNavigation from "@/components/header/VNavigation.vue";
 import { headerStore } from "@/components/header/headerStore.ts";
 import { onMounted, ref } from "vue";
@@ -11,18 +11,14 @@ const { initialPath } = defineProps<{
 
 const isMounted = ref<boolean>(false);
 
-const { scrollY } = useScroll();
-
 onMounted(() => {
 	isMounted.value = true;
 });
 
-useMotionValueEvent(scrollY, "change", (latest) => {
-	const diff = latest - (scrollY.getPrevious() ?? 0);
+useScroll((scrollY, previousScrollY) => {
+	const direction = scrollY > previousScrollY ? "down" : "up";
 
-	const direction = diff > 0 ? "down" : "up";
-
-	headerStore.isHeaderHidden = direction === "down" && latest >= 300;
+	headerStore.isHeaderHidden = direction === "down" && scrollY >= 300;
 });
 
 function handleMouseEnterHeaderZone() {

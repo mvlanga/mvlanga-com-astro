@@ -2,7 +2,7 @@
 import type { NavigationItem } from "@/components/header/types.ts";
 import { computed, toRefs } from "vue";
 import { headerStore } from "@/components/header/headerStore.ts";
-import { useReducedMotion } from "motion-v";
+import { useReducedMotion } from "@/utils/ui/useReducedMotion.ts";
 
 const props = defineProps<{
 	navigationItem: NavigationItem;
