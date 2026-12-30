@@ -8,6 +8,7 @@ import {
 	getTagsWithCountByPosts,
 	toBlogPostPreview,
 } from "@/components/blog/utils";
+import avertaBold from "@/assets/fonts/averta-bold.woff2?url";
 import Layout from "@/layouts/layout.astro";
 import { getBlogPosts } from "@/utils/collections/utils";
 
@@ -19,6 +20,15 @@ const availableTags = getTagsWithCountByPosts(blogPosts);
 	title="Blog — Moriz von Langa"
 	description="A few notes and reminders for myself, usually when I've found a solution to something I was struggling with, discovered a good solution to a channeling problem, or tried something new."
 	className="container gap-32">
+	<link
+		slot="head"
+		rel="preload"
+		href={avertaBold}
+		as="font"
+		type="font/woff2"
+		crossorigin
+	/>
+
 	<section class="grid max-w-prose-l gap-8">
 		<div class="flex items-center gap-4">
 			<h1 class="text-4xl leading-snug font-bold">Blog</h1>
