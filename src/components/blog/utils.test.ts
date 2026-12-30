@@ -29,7 +29,7 @@ describe("groupPostsByMonth", () => {
 		vi.unstubAllEnvs();
 	});
 
-	it("groups by UTC month for visitors west of UTC", () => {
+	it("should group by UTC month for visitors west of UTC", () => {
 		const groups = groupPostsByMonth([
 			createPost("mid-april", "2025-04-12"),
 			createPost("first-of-april", "2025-04-01"),
@@ -44,7 +44,7 @@ describe("groupPostsByMonth", () => {
 });
 
 describe("toBlogPostPreview", () => {
-	it("drops everything the post list does not render", () => {
+	it("should only keep the data rendered in post lists", () => {
 		const post = createPost("post", "2025-04-12");
 
 		expect(

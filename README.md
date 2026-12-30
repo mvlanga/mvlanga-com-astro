@@ -58,18 +58,6 @@ For hosting this hybrid Astro app, I chose [Cloudflare](https://cloudflare.com/)
     pnpm run build
     ```
 
-## 🔤 Fonts
-
-The `woff2` files in `src/assets/fonts` only contain Latin characters to keep them small. The `woff` files are complete
-and used for generating the Open Graph images. To recreate a `woff2` file, use
-[fonttools](https://github.com/fonttools/fonttools) (`pip install fonttools brotli`):
-
-```sh
-pyftsubset src/assets/fonts/averta-regular.woff \
-  --unicodes="U+0000-017F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215" \
-  --layout-features='*' --flavor=woff2 --output-file=src/assets/fonts/averta-regular.woff2
-```
-
 ## ⏲️ Previous iterations
 
 [**v1** - mvlanga.com](https://v1.mvlanga.com)

@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 
+import avertaBold from "@/assets/fonts/averta-bold.woff2?url";
 import RssIcon from "@/assets/icons/rss.svg";
 import VBlogFilter from "@/components/blog/VBlogFilter.vue";
 import VBlogPosts from "@/components/blog/VBlogPosts.vue";
@@ -8,7 +9,6 @@ import {
 	getTagsWithCountByPosts,
 	toBlogPostPreview,
 } from "@/components/blog/utils";
-import avertaBold from "@/assets/fonts/averta-bold.woff2?url";
 import Layout from "@/layouts/layout.astro";
 import { getBlogPosts } from "@/utils/collections/utils";
 
