@@ -49,7 +49,7 @@ function handleHeaderButtonFocus() {
 			href="/"
 			text="mvlanga"
 			class="shadow-2xl"
-			aria-label="Moriz von Langa home page"
+			aria-label="mvlanga, Moriz von Langa home page"
 			@focus="handleHeaderButtonFocus" />
 	</header>
 

@@ -14,9 +14,18 @@ interface Props {
 	description?: string;
 	className?: string;
 	footerType?: "regular" | "small";
+	openGraphType?: "website" | "article";
 }
 
-const { title, description, className, footerType = "regular" } = Astro.props;
+const {
+	title,
+	description,
+	className,
+	footerType = "regular",
+	openGraphType = "website",
+} = Astro.props;
+
+const canonicalUrl = `${import.meta.env.SITE}${Astro.url.pathname}`;
 
 const ldJson = {
 	"@context": "https://schema.org/",
@@ -70,10 +79,18 @@ const ldJson = {
 			type="application/ld+json"
 		/>
 
-		<meta
-			property="og:image"
-			content={`${import.meta.env.SITE}${Astro.url.pathname}og.jpeg`}
-		/>
+		<link rel="canonical" href={canonicalUrl} />
+
+		<meta property="og:type" content={openGraphType} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		{
+			description && (
+				<meta property="og:description" content={description} />
+			)
+		}
+		<meta property="og:image" content={`${canonicalUrl}og.jpeg`} />
+		<meta name="twitter:card" content="summary_large_image" />
 
 		<link
 			rel="apple-touch-icon"

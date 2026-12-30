@@ -58,7 +58,7 @@ const { type = "regular" } = Astro.props;
 			{
 				legalPages.map(({ id, data: { title } }) => (
 					<a
-						href={`/legal/${id}`}
+						href={`/legal/${id}/`}
 						class="transition-colors hover:text-purple-500">
 						{title}
 					</a>

@@ -28,8 +28,8 @@ describe("generateOgImage", () => {
 			size: jpegBuffer.length,
 		}).toMatchInlineSnapshot(`
 			{
-			  "digest": "579e413cf5ec5d753cb006485ec638e815fb6d8624272bf4dfc037e0cf721138",
-			  "size": 10020,
+			  "digest": "d5877df104f54ac999492f5603dcd124f1fcfc7486d234231d6fabc1dcd69007",
+			  "size": 10014,
 			}
 		`);
 	});

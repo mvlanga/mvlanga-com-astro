@@ -2,7 +2,7 @@
 import type { BlogPost as BlogPostType } from "@/components/blog/types.ts";
 import VBlogPost from "@/components/blog/VBlogPost.vue";
 import { computed, useTemplateRef, watch } from "vue";
-import type { TransitionGroup } from "vue";
+import type { ComponentPublicInstance } from "vue";
 import { groupPostsByMonth } from "@/components/blog/utils.ts";
 import {
 	BLOG_FILTER_TAG_ALL_VALUE,
@@ -29,13 +29,12 @@ const blogPostsFiltered = computed(
 );
 
 const listItems = computed(() =>
-	groupPostsByMonth(blogPostsFiltered.value).flatMap(([title, posts]) => [
-		{ id: title, title },
-		...posts,
-	]),
+	groupPostsByMonth(blogPostsFiltered.value).flatMap(
+		([title, posts = []]) => [{ id: title, title }, ...posts],
+	),
 );
 
-const list = useTemplateRef<InstanceType<typeof TransitionGroup>>("list");
+const list = useTemplateRef<ComponentPublicInstance>("list");
 
 let listItemRects = new Map<Element, Record<string, string>>();
 
