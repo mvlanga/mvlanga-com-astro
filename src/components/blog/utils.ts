@@ -3,6 +3,14 @@ import type {
 	BlogPostWithViewCount,
 } from "@/components/blog/types.ts";
 
+export const toBlogPostPreview = ({
+	id,
+	data: { title, description, tags, createdAt },
+}: BlogPost): BlogPost => ({
+	id,
+	data: { title, description, tags, createdAt },
+});
+
 export const getTagsWithCountByPosts = (posts: BlogPost[]) => {
 	const tagCounts: Record<string, number> = {};
 

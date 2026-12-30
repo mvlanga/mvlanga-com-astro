@@ -6,6 +6,7 @@ import { clsx } from "clsx";
 import Footer from "@/components/footer/Footer.astro";
 import VHeader from "@/components/header/VHeader.vue";
 
+import avertaRegular from "@/assets/fonts/averta-regular.woff2?url";
 import mvlPortrait from "@/assets/img/moriz-von-langa-portrait.avif";
 
 interface Props {
@@ -46,6 +47,14 @@ const ldJson = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+
+		<link
+			rel="preload"
+			href={avertaRegular}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
 
 		<slot name="head" />
 

@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import { render } from "astro:content";
+import avertaBold from "@/assets/fonts/averta-bold.woff2?url";
 import VViewCounter from "@/components/blog/VViewCounter.vue";
 import Divider from "@/components/common/Divider.astro";
 import Prose from "@/components/common/Prose.astro";
@@ -27,6 +28,15 @@ const { title, description, tags, createdAt, updatedAt } = post.data;
 	title={`${title} — Moriz von Langa`}
 	description={description}
 	className="container gap-32">
+	<link
+		slot="head"
+		rel="preload"
+		href={avertaBold}
+		as="font"
+		type="font/woff2"
+		crossorigin
+	/>
+
 	<article class="mx-auto flex max-w-prose flex-col gap-16">
 		<section>
 			<h1 class="mb-8 text-4xl leading-snug font-bold">
