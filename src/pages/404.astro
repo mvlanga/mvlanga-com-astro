@@ -1,10 +1,20 @@
 ---
 export const prerender = true;
 
+import avertaBold from "@/assets/fonts/averta-bold.woff2?url";
 import Layout from "@/layouts/layout.astro";
 ---
 
-<Layout title="404 - Oops!" footerType="small" isShareable={false}>
+<Layout title="404 - Oops!" footerType="small">
+	<link
+		slot="head"
+		rel="preload"
+		href={avertaBold}
+		as="font"
+		type="font/woff2"
+		crossorigin
+	/>
+
 	<section class="container scroll-mt-96" id="home">
 		<h1 class="mb-10 text-6xl leading-snug font-bold">Oops!</h1>
 		<p class="max-w-prose text-3xl">
