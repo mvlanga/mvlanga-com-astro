@@ -1,5 +1,11 @@
-import type { BlogPostWithViewCount } from "@/components/blog/types.ts";
-import { groupPostsByMonth } from "@/components/blog/utils.ts";
+import type {
+	BlogPost,
+	BlogPostWithViewCount,
+} from "@/components/blog/types.ts";
+import {
+	groupPostsByMonth,
+	toBlogPostPreview,
+} from "@/components/blog/utils.ts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const createPost = (id: string, createdAt: string) =>
@@ -23,7 +29,7 @@ describe("groupPostsByMonth", () => {
 		vi.unstubAllEnvs();
 	});
 
-	it("groups by UTC month for visitors west of UTC", () => {
+	it("should group by UTC month for visitors west of UTC", () => {
 		const groups = groupPostsByMonth([
 			createPost("mid-april", "2025-04-12"),
 			createPost("first-of-april", "2025-04-01"),
@@ -34,5 +40,15 @@ describe("groupPostsByMonth", () => {
 			"April 2025",
 			"January 2025",
 		]);
+	});
+});
+
+describe("toBlogPostPreview", () => {
+	it("should only keep the data rendered in post lists", () => {
+		const post = createPost("post", "2025-04-12");
+
+		expect(
+			toBlogPostPreview({ ...post, body: "Full text" } as BlogPost),
+		).toEqual({ id: post.id, data: post.data });
 	});
 });

@@ -2,8 +2,10 @@
 export const prerender = true;
 
 import { getCollection } from "astro:content";
+import { toBlogPostPreview } from "@/components/blog/utils";
 import { getBlogPosts } from "@/utils/collections/utils";
 import { sortExperience } from "@/utils/collections/utils";
+import avertaSemibold from "@/assets/fonts/averta-semibold.woff2?url";
 import RssIcon from "@/assets/icons/rss.svg";
 import Ellipsis from "@/components/about/Ellipsis.astro";
 import Divider from "@/components/common/Divider.astro";
@@ -19,12 +21,21 @@ import VLatestBlogPosts from "@/components/blog/VLatestBlogPosts.vue";
 const experience = sortExperience(await getCollection("experience"));
 const importantExperience = experience.filter((item) => item.data.important);
 const unimportantExperience = experience.filter((item) => !item.data.important);
-const blogPosts = (await getBlogPosts()).slice(0, 3);
+const blogPosts = (await getBlogPosts()).slice(0, 3).map(toBlogPostPreview);
 ---
 
 <Layout
 	title="Moriz von Langa — Full Stack Developer"
 	description="I am a Full Stack Developer with frontend focus based in Leipzig, Germany. On a daily basis, I try to ask a lot of questions with the goal of building solutions that really solve users problems.">
+	<link
+		slot="head"
+		rel="preload"
+		href={avertaSemibold}
+		as="font"
+		type="font/woff2"
+		crossorigin
+	/>
+
 	<section class="container scroll-mt-96" id="home">
 		<h1 class="mb-10 text-6xl leading-snug font-semibold">
 			Hi, I’m Moriz.

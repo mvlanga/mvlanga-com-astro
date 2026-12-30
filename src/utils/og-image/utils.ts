@@ -41,7 +41,7 @@ const fontsReady = Promise.all(
 		renderer.registerFont({
 			name: "Averta",
 			data: readFileSync(
-				path.resolve(`./public/fonts/averta-${file}.woff`),
+				path.resolve(`./src/assets/fonts/averta-${file}.woff`),
 			),
 			weight,
 			style: "normal",
