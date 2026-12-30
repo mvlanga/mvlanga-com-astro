@@ -11,7 +11,7 @@ const backgroundImages = [
 export const BackgroundImage = (brightness = 0.6): ImageNode => {
 	const backgroundImage = readFileSync(
 		path.resolve(
-			`./public/img/${backgroundImages[Math.floor(Math.random() * backgroundImages.length)]}`,
+			`./src/assets/img/${backgroundImages[Math.floor(Math.random() * backgroundImages.length)]}`,
 		),
 	);
 

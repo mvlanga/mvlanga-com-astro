@@ -25,7 +25,7 @@ const navigationItems: NavigationItems = [
 	},
 	{
 		label: "Blog",
-		url: "/blog",
+		url: "/blog/",
 	},
 	{
 		label: "Contact",

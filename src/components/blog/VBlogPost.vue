@@ -19,7 +19,7 @@ const combinedTags = computed(() => tags.map((tag) => `#${tag}`).join(","));
 	<Motion
 		as="a"
 		class="group flex h-full w-full flex-col justify-between gap-8 rounded-4xl bg-neutral-100 p-6 transition-colors hover:bg-neutral-200 md:p-10"
-		:href="`/blog/${id}`">
+		:href="`/blog/${id}/`">
 		<div class="flex flex-col items-start gap-6">
 			<h2 class="text-lg">{{ title }}</h2>
 			<p class="text-neutral-600">{{ description }}</p>
