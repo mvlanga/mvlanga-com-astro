@@ -24,7 +24,7 @@ function handleNavItemClick() {
 
 <template>
 	<p
-		class="text-sm opacity-100 transition-opacity delay-150 duration-150 ease-out motion-safe:starting:opacity-0">
+		class=" opacity-100 transition-opacity delay-150 duration-150 ease-out motion-reduce:transition-none starting:opacity-0">
 		Social
 	</p>
 
@@ -32,7 +32,7 @@ function handleNavItemClick() {
 		<li
 			v-for="({ url, label }, index) in socialItems"
 			:key="url"
-			class="opacity-100 transition-opacity duration-250 ease-out motion-safe:starting:opacity-0"
+			class="motion-reduce:transition-none opacity-100 transition-opacity duration-250 ease-out starting:opacity-0"
 			:style="{ 'transition-delay': `${50 * (index + 1) + 150}ms` }">
 			<a
 				:href="url"
@@ -41,6 +41,7 @@ function handleNavItemClick() {
 				rel="noreferrer"
 				data-umami-event="link-click"
 				:data-umami-event-url="url"
+				class="inline-block transition-transform duration-150 ease-in-out hover:-translate-y-0.5 focus:-translate-y-0.5"
 				@click="handleNavItemClick">
 				{{ label }}
 			</a>

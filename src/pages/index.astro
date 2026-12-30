@@ -2,8 +2,10 @@
 export const prerender = true;
 
 import { getCollection } from "astro:content";
+import { toBlogPostPreview } from "@/components/blog/utils";
 import { getBlogPosts } from "@/utils/collections/utils";
 import { sortExperience } from "@/utils/collections/utils";
+import avertaSemibold from "@/assets/fonts/averta-semibold.woff2?url";
 import RssIcon from "@/assets/icons/rss.svg";
 import Ellipsis from "@/components/about/Ellipsis.astro";
 import Divider from "@/components/common/Divider.astro";
@@ -19,15 +21,19 @@ import VLatestBlogPosts from "@/components/blog/VLatestBlogPosts.vue";
 const experience = sortExperience(await getCollection("experience"));
 const importantExperience = experience.filter((item) => item.data.important);
 const unimportantExperience = experience.filter((item) => !item.data.important);
-const blogPosts = (await getBlogPosts()).slice(0, 3);
+const blogPosts = (await getBlogPosts()).slice(0, 3).map(toBlogPostPreview);
 ---
 
-<Layout>
-	<title slot="head">Moriz von Langa — Frontend Developer</title>
-	<meta
+<Layout
+	title="Moriz von Langa — Full Stack Developer"
+	description="I am a Full Stack Developer with frontend focus based in Leipzig, Germany. On a daily basis, I try to ask a lot of questions with the goal of building solutions that really solve users problems.">
+	<link
 		slot="head"
-		name="description"
-		content="I'm a frontend developer who focuses on building solutions that really solve user problems. All while keeping an eye on system architecture and appropriate design."
+		rel="preload"
+		href={avertaSemibold}
+		as="font"
+		type="font/woff2"
+		crossorigin
 	/>
 
 	<section class="container scroll-mt-96" id="home">
@@ -35,9 +41,9 @@ const blogPosts = (await getBlogPosts()).slice(0, 3);
 			Hi, I’m Moriz.
 		</h1>
 		<p class="max-w-prose text-3xl">
-			Frontend developer with full stack expertise based in Leipzig,
-			Germany. On a daily basis, I try to ask a lot of questions with the
-			goal of building solutions that really solve users' problems.
+			Full Stack Developer with frontend focus based in Leipzig, Germany.
+			On a daily basis, I try to ask a lot of questions with the goal of
+			building solutions that really solve users problems.
 		</p>
 	</section>
 
@@ -117,7 +123,7 @@ const blogPosts = (await getBlogPosts()).slice(0, 3);
 			<div class="flex flex-col gap-4">
 				{
 					importantExperience.map((item) => (
-						<VExperienceItem item={item} />
+						<VExperienceItem item={item} isItemVisible={true} />
 					))
 				}
 
@@ -138,7 +144,7 @@ const blogPosts = (await getBlogPosts()).slice(0, 3);
 		<div class="grid gap-8">
 			<div class="flex items-center gap-4">
 				<h2 class="text-5xl">
-					<span>Latest blog posts</span>
+					<span>Latest blog posts&nbsp;</span>
 
 					<a
 						class="inline-block translate-y-1 text-neutral-600 transition-colors hover:text-purple-500"
@@ -167,6 +173,7 @@ const blogPosts = (await getBlogPosts()).slice(0, 3);
 
 		<div class="w-full text-end">
 			<VButton
+				client:idle
 				href="/blog"
 				className="w-full md:w-auto"
 				text="See all blog posts"

@@ -61,10 +61,10 @@ function handleNavButtonFocus() {
 <template>
 	<div
 		:class="[
-			'fixed top-4 right-4 z-40 transition-all duration-200 ease-out sm:top-10 sm:right-10',
+			'motion-reduce:transition-none fixed top-4 right-4 z-40 transition-all duration-300 ease-out sm:top-10 sm:right-10',
 			isMenuTriggerButtonVisible
-				? 'translate-y-0 opacity-100 blur-none'
-				: 'pointer-events-none -translate-y-full opacity-0 blur-sm',
+				? 'translate-y-0 scale-100 opacity-100 blur-none'
+				: 'pointer-events-none -translate-y-32 scale-75 opacity-0 blur-xs',
 		]">
 		<VButton
 			ref="nav-trigger-button"
@@ -80,7 +80,8 @@ function handleNavButtonFocus() {
 	</div>
 
 	<Transition
-		class="duration-150 ease-out"
+		enter-active-class="duration-150 ease-out"
+		enter-leave-class="duration-150 ease-in"
 		enter-from-class="opacity-0"
 		enter-to-class="opacity-100"
 		leave-from-class="opacity-100"
@@ -89,14 +90,13 @@ function handleNavButtonFocus() {
 			v-if="headerStore.isNavigationOpen"
 			key="main-menu-backdrop"
 			aria-hidden="true"
-			class="fixed top-0 left-0 z-20 h-full w-full bg-black/20"
+			class="fixed top-0 left-0 z-20 h-full w-full bg-black/20 motion-reduce:transition-none"
 			@click="closeNavigation" />
 	</Transition>
 
 	<Transition
-		class="duration-200 ease-out"
-		enter-active-class="transition-[opacity,clip-path]"
-		leave-active-class="transition-[opacity,clip-path]"
+		enter-active-class="transition-[opacity,clip-path] duration-300 ease-out"
+		leave-active-class="transition-[opacity,clip-path] duration-300 ease-out"
 		enter-from-class="opacity-0 [clip-path:var(--nav-closed-clip)]"
 		enter-to-class="opacity-100 [clip-path:inset(0%_0%_0%_0%_round_1rem)]"
 		leave-from-class="opacity-100 [clip-path:inset(0%_0%_0%_0%_round_1rem)]"
@@ -105,7 +105,7 @@ function handleNavButtonFocus() {
 			v-if="headerStore.isNavigationOpen"
 			id="main-menu"
 			:style="navigationStyles"
-			class="fixed top-2 right-2 left-2 z-30 flex max-h-[calc(100%-1rem)] flex-col gap-10 overflow-y-auto rounded-2xl bg-neutral-100 px-8 py-10 sm:top-5 sm:right-5 sm:left-auto sm:w-72"
+			class="fixed top-2 right-2 left-2 z-30 flex max-h-[calc(100%-1rem)] flex-col gap-10 overflow-y-auto rounded-2xl bg-neutral-100 px-8 py-10 motion-reduce:transition-none sm:top-5 sm:right-5 sm:left-auto sm:w-72"
 			aria-label="Main Menu">
 			<div class="flex flex-col gap-4">
 				<VNavigationMainSection :initial-path="initialPath" />

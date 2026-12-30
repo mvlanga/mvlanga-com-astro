@@ -1,10 +1,11 @@
 {
 	"company": {
 		"title": "SENEC",
-		"description": "a company in the energy sector that develops its own energy storage products for the European market."
+		"description": "a company in the energy sector that develops its own energy storage products for the European market.",
+		"url": "https://senec.com"
 	},
 	"from": "2023",
-	"to": "now",
+	"to": "2026",
 	"role": "Frontend Developer",
 	"tasks": [
 		"Contribute to the development of a platform for specialist partners, structured as multiple micro-frontends, integrating the work of several teams to enhance functionality and improve the overall user experience.",
