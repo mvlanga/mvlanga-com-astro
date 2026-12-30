@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { BlogPost as BlogPostType } from "@/components/blog/types.ts";
 import VBlogPost from "@/components/blog/VBlogPost.vue";
-import { computed } from "vue";
+import { computed, useTemplateRef, watch } from "vue";
+import type { TransitionGroup } from "vue";
 import { groupPostsByMonth } from "@/components/blog/utils.ts";
 import {
 	BLOG_FILTER_TAG_ALL_VALUE,
@@ -27,61 +28,71 @@ const blogPostsFiltered = computed(
 		) ?? [],
 );
 
-const blogPostsGrouped = computed(() =>
-	groupPostsByMonth(blogPostsFiltered.value).flat(),
+const listItems = computed(() =>
+	groupPostsByMonth(blogPostsFiltered.value).flatMap(([title, posts]) => [
+		{ id: title, title },
+		...posts,
+	]),
 );
 
-console.log(blogPostsGrouped);
+const list = useTemplateRef<InstanceType<typeof TransitionGroup>>("list");
+
+let listItemRects = new Map<Element, Record<string, string>>();
+
+watch(listItems, () => {
+	const elements: HTMLElement[] = Array.from(list.value?.$el.children ?? []);
+
+	listItemRects = new Map(
+		elements.map((element) => [
+			element,
+			{
+				top: `${element.offsetTop}px`,
+				left: `${element.offsetLeft}px`,
+				width: `${element.offsetWidth}px`,
+				height: `${element.offsetHeight}px`,
+			},
+		]),
+	);
+});
+
+function keepPositionWhileLeaving(element: Element) {
+	Object.assign((element as HTMLElement).style, listItemRects.get(element));
+}
+
+const transitionClasses =
+	"transition-[opacity,transform,translate] duration-400 ease-[cubic-bezier(0.27,0.99,0.25,0.99)] motion-reduce:transition-none";
 </script>
-
-<style>
-.blog-posts-move, /* apply transition to moving elements */
-.blog-posts-enter-active,
-.blog-posts-leave-active {
-	transition: all 2000ms ease-in-out;
-}
-
-.blog-posts-enter-from,
-.blog-posts-leave-to {
-	opacity: 0;
-	transform: translateX(30px);
-}
-
-/* ensure leaving items are taken out of layout flow so that moving
-   animations can be calculated correctly. */
-.blog-posts-leave-active {
-	position: absolute;
-}
-</style>
 
 <template>
 	<TransitionGroup
-		name="blog-posts"
+		ref="list"
 		tag="section"
-		class="grid gap-8 sm:grid-cols-2 xl:grid-cols-2">
-		<template
-			v-for="item in blogPostsGrouped"
-			:key="
-				typeof item === 'string'
-					? item
-					: item?.map((i) => i.id).join(',')
-			">
-			<template v-if="typeof item === 'string'">
-				<p class="col-span-full text-2xl">
-					{{ item }}
-				</p>
-			</template>
+		class="relative grid gap-8 sm:grid-cols-2"
+		:move-class="transitionClasses"
+		:enter-active-class="transitionClasses"
+		enter-from-class="translate-y-16 opacity-0"
+		:leave-active-class="`${transitionClasses} pointer-events-none absolute mt-0!`"
+		leave-to-class="opacity-0"
+		@before-leave="keepPositionWhileLeaving">
+		<div
+			v-for="(item, index) in listItems"
+			:key="item.id"
+			:class="{
+				'col-span-full': 'title' in item,
+				'mt-8': 'title' in item && index > 0,
+			}">
+			<p v-if="'title' in item" class="text-2xl">
+				{{ item.title }}
+			</p>
 
-			<template v-else>
-				<VBlogPost v-for="post in item" :key="post.id" :post="post">
-					<template #viewCount>
-						<VViewCountViewer
-							:error="error"
-							:is-loading="isLoading"
-							:view-count="post.viewCount" />
-					</template>
-				</VBlogPost>
-			</template>
-		</template>
+			<VBlogPost v-else :post="item">
+				<template #viewCount>
+					<VViewCountViewer
+						:error="error"
+						:is-loading="isLoading"
+						:view-count="item.viewCount" />
+				</template>
+			</VBlogPost>
+		</div>
 	</TransitionGroup>
 </template>

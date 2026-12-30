@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import { mix, useReducedMotion } from "motion-v";
+import { useReducedMotion } from "@/utils/ui/useReducedMotion.ts";
 
 const containerEl = ref<HTMLDivElement | null>(null);
 const pathEl = ref<SVGPathElement | null>(null);
@@ -61,7 +61,7 @@ const manageMouseLeave = () => {
 const animateOut = () => {
 	const newProgress = progress * Math.sin(time);
 
-	progress = mix(progress, 0, 0.05);
+	progress *= 0.95;
 	time += 0.2;
 
 	setPath(newProgress);

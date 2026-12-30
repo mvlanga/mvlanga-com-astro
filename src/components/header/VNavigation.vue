@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion-v";
 import { useElementSize } from "@/utils/ui/useElementSize.ts";
+import { useReducedMotion } from "@/utils/ui/useReducedMotion.ts";
+import { useScroll } from "@/utils/ui/useScroll.ts";
 import { computed, toRefs, useTemplateRef } from "vue";
 import VNavigationMainSection from "@/components/header/VNavigationMainSection.vue";
 import VNavigationSocialSection from "@/components/header/VNavigationSocialSection.vue";
@@ -16,9 +17,8 @@ const props = defineProps<{
 const { initialPath, isMenuTriggerButtonVisible } = toRefs(props);
 
 const shouldReduceMotion = useReducedMotion();
-const { scrollY } = useScroll();
 
-useMotionValueEvent(scrollY, "change", () => {
+useScroll(() => {
 	closeNavigation();
 });
 
