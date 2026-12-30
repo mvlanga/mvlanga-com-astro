@@ -22,10 +22,11 @@ export const groupPostsByMonth = (posts: BlogPostWithViewCount[]) => {
 	return Object.entries(
 		Object.groupBy(posts, ({ data: { createdAt } }) => {
 			const isThisYear =
-				createdAt.getFullYear() === new Date().getFullYear();
+				createdAt.getUTCFullYear() === new Date().getUTCFullYear();
 
 			return createdAt.toLocaleString("en-US", {
 				month: "long",
+				timeZone: "UTC",
 				...(isThisYear ? {} : { year: "numeric" }),
 			});
 		}),

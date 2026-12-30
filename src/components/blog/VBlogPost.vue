@@ -39,7 +39,13 @@ const combinedTags = computed(() => tags.map((tag) => `#${tag}`).join(","));
 			<div class="flex flex-wrap gap-4">
 				<slot name="viewCount" />
 
-				<p>{{ createdAt.toLocaleDateString("en-US") }}</p>
+				<p>
+					{{
+						createdAt.toLocaleDateString("en-US", {
+							timeZone: "UTC",
+						})
+					}}
+				</p>
 			</div>
 		</div>
 	</Motion>

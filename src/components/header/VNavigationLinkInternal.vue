@@ -32,7 +32,7 @@ function handleNavItemClick(event: MouseEvent) {
 			event.preventDefault();
 
 			el.scrollIntoView({
-				behavior: shouldReduceMotion ? "instant" : "smooth",
+				behavior: shouldReduceMotion.value ? "instant" : "smooth",
 				block: "start",
 			});
 		}
