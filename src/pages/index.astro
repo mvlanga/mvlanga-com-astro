@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import { getCollection } from "astro:content";
+import { toBlogPostPreview } from "@/components/blog/utils";
 import { getBlogPosts } from "@/utils/collections/utils";
 import { sortExperience } from "@/utils/collections/utils";
 import RssIcon from "@/assets/icons/rss.svg";
@@ -19,7 +20,7 @@ import VLatestBlogPosts from "@/components/blog/VLatestBlogPosts.vue";
 const experience = sortExperience(await getCollection("experience"));
 const importantExperience = experience.filter((item) => item.data.important);
 const unimportantExperience = experience.filter((item) => !item.data.important);
-const blogPosts = (await getBlogPosts()).slice(0, 3);
+const blogPosts = (await getBlogPosts()).slice(0, 3).map(toBlogPostPreview);
 ---
 
 <Layout

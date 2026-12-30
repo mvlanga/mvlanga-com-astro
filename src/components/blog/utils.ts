@@ -3,6 +3,18 @@ import type {
 	BlogPostWithViewCount,
 } from "@/components/blog/types.ts";
 
+/**
+ * Astro serializes the props of hydrated components into the HTML. Reducing the
+ * posts to what the list renders keeps their full content out of the page.
+ */
+export const toBlogPostPreview = ({
+	id,
+	data: { title, description, tags, createdAt },
+}: BlogPost): BlogPost => ({
+	id,
+	data: { title, description, tags, createdAt },
+});
+
 export const getTagsWithCountByPosts = (posts: BlogPost[]) => {
 	const tagCounts: Record<string, number> = {};
 
