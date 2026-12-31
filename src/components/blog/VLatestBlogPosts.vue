@@ -4,6 +4,7 @@ import type { BlogPost as BlogPostType } from "@/components/blog/types.ts";
 import VBlogPost from "@/components/blog/VBlogPost.vue";
 import VViewCountViewer from "@/components/blog/VViewCountViewer.vue";
 import { useBlogPostsWithViewCount } from "@/components/blog/useBlogPostsWithViewCount.ts";
+import type { ComponentPublicInstance } from "vue";
 
 const props = defineProps<{
 	blogPosts: BlogPostType[];
@@ -14,10 +15,14 @@ const [emblaRef] = useEmblaCarousel();
 const { isLoading, error, blogPostsWithViewCount } = useBlogPostsWithViewCount(
 	props.blogPosts,
 );
+
+function setCarouselElement(element: Element | ComponentPublicInstance | null) {
+	emblaRef.value = element as HTMLElement;
+}
 </script>
 
 <template>
-	<div ref="emblaRef" class="overflow-hidden">
+	<div :ref="setCarouselElement" class="overflow-hidden">
 		<div class="-ml-3 flex touch-pan-y md:-ml-6">
 			<div
 				v-for="post in blogPostsWithViewCount"
