@@ -23,8 +23,10 @@ const props = withDefaults(
 		href?: string;
 	}>(),
 	{
+		className: undefined,
 		level: "primary",
 		size: "medium",
+		href: undefined,
 	},
 );
 
@@ -63,8 +65,8 @@ const getTransitionDelayByIndex = (index: number) => `${index * 3}ms`;
 
 <template>
 	<component
-		ref="element"
 		:is="href ? 'a' : 'button'"
+		ref="element"
 		:href="href"
 		:aria-label="buttonLabel"
 		:class="elementStyles">
