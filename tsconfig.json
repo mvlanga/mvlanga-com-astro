@@ -3,13 +3,13 @@
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
-		"baseUrl": ".",
 		"jsx": "preserve",
 		"jsxImportSource": "react",
 		"paths": {
 			"@/*": ["./src/*"]
 		},
 		"strictNullChecks": true,
+		"noUnusedLocals": false,
 		"allowJs": true,
 		"exactOptionalPropertyTypes": false,
 		"types": ["vitest/globals"]
