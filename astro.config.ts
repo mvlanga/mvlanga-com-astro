@@ -1,10 +1,10 @@
+import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
 import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { visualizer } from "rollup-plugin-visualizer";
-import cloudflare from "@astrojs/cloudflare";
 import { getBlogPostsLastModified } from "./src/utils/sitemap/utils.ts";
 
 const blogPostsLastModified = getBlogPostsLastModified();
@@ -14,6 +14,33 @@ export default defineConfig({
 		prerenderEnvironment: "node",
 	}),
 	output: "server",
+	security: {
+		// Astro adds the hashes of its own inline scripts. The headers that can't be
+		// set through a meta tag live in `public/_headers`.
+		csp: {
+			directives: [
+				"default-src 'self'",
+				"img-src 'self' data:",
+				"font-src 'self'",
+				"connect-src 'self' https://gateway.umami.is https://api.websitecarbon.com",
+				"object-src 'none'",
+				"base-uri 'none'",
+				"form-action 'self'",
+			],
+			scriptDirective: {
+				resources: ["'self'", "https://cloud.umami.is"],
+			},
+			styleDirective: {
+				// Inline styles are used by `<style is:inline>`, Vue and Shiki.
+				resources: [
+					"'self'",
+					{ resource: "'self'", kind: "element" },
+					{ resource: "'unsafe-inline'", kind: "element" },
+					{ resource: "'unsafe-inline'", kind: "attribute" },
+				],
+			},
+		},
+	},
 	prefetch: {
 		prefetchAll: true,
 	},

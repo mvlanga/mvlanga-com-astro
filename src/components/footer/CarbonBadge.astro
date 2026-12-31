@@ -1,6 +1,24 @@
-<div id="wcb" class="carbonbadge wcb-d h-[3lh]"></div>
+<div id="wcb" class="carbonbadge wcb-d h-[3lh]">
+	<div id="wcb_p">
+		<span id="wcb_g">
+			Measuring CO<sub>2</sub>&hellip;
+		</span>
+		<a
+			id="wcb_a"
+			target="_blank"
+			rel="noopener"
+			href="https://websitecarbon.com">
+			Website Carbon
+		</a>
+	</div>
+	<span id="wcb_2">&nbsp;</span>
+</div>
 
-<script src="https://unpkg.com/website-carbon-badges@latest/b.min.js"></script>
+<script>
+	import { initCarbonBadge } from "@/components/footer/carbonBadge.ts";
+
+	void initCarbonBadge();
+</script>
 
 <style is:inline>
 	#wcb.carbonbadge {
