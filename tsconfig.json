@@ -9,6 +9,7 @@
 			"@/*": ["./src/*"]
 		},
 		"strictNullChecks": true,
+		"noUnusedLocals": false,
 		"allowJs": true,
 		"exactOptionalPropertyTypes": false,
 		"types": ["vitest/globals"]
